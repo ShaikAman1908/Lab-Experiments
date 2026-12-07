@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Online Course Enrollment Management System</h1>
+
+
+
+    Select Department:
+    <select id="dept" onchange="display()">
+        <option value="All">All</option>
+        <option value="CSE">CSE</option>
+        <option value="IT">IT</option>
+    </select>
+    <br><br>
+    <!-- 👆👆This is for the dropdown selection of the department -->
+
+
+
+    <h3 style="display: inline;">Student Department: </h3>
+    <div id="department" style="display: inline;"></div>
+
+    <!-- 
+        👆Instead of the above two statements, we can use this instead👇 
+        <h3>Student Department: <span id="department"></span></h3>
+        Because span tag is automatically inline display 
+    -->
+
+    <br><br>
+    <!-- 👆👆This is for the Display of the selected Department -->
+
+
+
+    <h3 style="display: inline;">Students: </h3>
+    <div id="students" style="display: inline;"></div>
+    <br><br>
+    <!-- 👆👆This is to display the names of the students of that particular department -->
+
+
+
+    Select Course Name:
+    <select name="coursename" id="coursename" onchange="display()">
+        <option value="JavaScript">JavaScript</option>
+        <option value="React JS">React JS</option>
+        <option value="Python">Python</option>
+    </select>
+    <br><br>
+    <!-- 👆👆This is for the dropdown of the course -->
+
+
+
+    <div id="course"></div>
+    <!-- 👆👆This is for the display of the selected course students from the selcted department -->
+
+    <br>
+
+
+    <div id="count"></div>
+    <!-- 👆👆This is for display of the final count of the selected course students -->
+
+
+
+    <script>
+
+        const enrollments = [
+            { studentName: "Arun", rollNumber: "101", courseName: "JavaScript", department: "CSE", status: "Enrolled" },
+            { studentName: "Priya", rollNumber: "102", courseName: "React JS", department: "CSE", status: "Enrolled" },
+            { studentName: "Kumar", rollNumber: "103", courseName: "JavaScript", department: "CSE", status: "Pending" },
+            { studentName: "Divya", rollNumber: "104", courseName: "Python", department: "IT", status: "Enrolled" },
+            { studentName: "Ravi", rollNumber: "105", courseName: "Python", department: "IT", status: "Enrolled" }
+        ];
+
+        function display() {
+
+            let dept = document.getElementById("dept").value;
+            // 👆This(dept) holds the value of the selected department
+            document.getElementById("department").innerHTML = dept;
+            // 👆This statement is used to display the selected department
+
+            let result = enrollments.filter(p =>
+                dept == "All" || p.department /*Here we are using departmetn because the attribute is named department in the array*/ == dept
+            );
+            // 👆This(result stores these names) is used to filter out the selected department students from the all students
+            let names = result.map(p => p.studentName);
+            // 👆This is used to fetch out the names of the students stored in the result
+            document.getElementById("students").innerHTML = names.join(", ");
+            // 👆This is used to join the names of the students by coumas that are fetched and prints those 
+
+
+            let course = document.getElementById("coursename").value;
+            // 👆This(course) holds the selected course from the dropdown and stores it in the variable course
+            let selected_course = result.filter(p => p.courseName == course);
+            // 👆This is used to filter out the students enrolled in the selected course from the result of the selected department students
+            let course_names = selected_course.map(p => p.studentName);
+            // 👆This is used to fetch out the names of the students enrolled in the selected course from the selected department students
+            document.getElementById("course").innerHTML = "<b>" + course + " Students: </b>" + course_names.join(", ");
+            // 👆This is used to join the names of the students enrolled in the selected course from the selected department students by coumas that are fetched and prints those
+
+
+            let total = result.reduce((count, p) => {
+                if (p.courseName == course && p.status == "Enrolled") {
+                    return count + 1;
+                }
+                return count;
+            }, 0);
+            // 👆This is used to count the total number of students enrolled in the selected course from the selected department students
+            document.getElementById("count").innerHTML =
+                "Total Enrolled in " + course + ": " + total;
+
+            // 👆This is used to display the total number of students enrolled in the selected course from the selected department students
+        }
+
+        display();
+
+    </script>
+</body>
+
+</html>
