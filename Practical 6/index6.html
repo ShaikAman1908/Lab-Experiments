@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Online Food Delivery System!!!!....</h1>
+    <button id="btn" onclick="loadRestaurents()">Get Restaurent Options</button>
+    <div id="result"></div>
+
+    <script>
+        // If we want to use await then the function type must be async!!!...
+        async function loadRestaurents() {
+            try{
+                // Fetch json Data
+                let response = await fetch("JsonPractical6.json");
+
+                if (!response.ok) {
+                    throw new Error("Failed to fetch data");
+                }
+
+                let data = await response.json();
+                // 👆👆The body of the response is converted to json!!!... 
+
+                let output = "";
+                data.forEach((r) => {
+                    output += "<h3>" + r.name + "</h3>";
+                    output += "Category: " + r.category + "<br>";
+                    output += "Location: " + r.location + "<br>";
+                });
+                document.getElementById("result").innerHTML = output;
+
+            }
+            catch(error){
+                document.getElementById("result").innerHTML="Error Loading Restaurents List";
+            }
+        }
+
+    </script>
+
+</body>
+</html>
